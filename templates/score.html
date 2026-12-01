@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生成绩报告 - {{ user.name }}</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px 20px;
+            color: #2c3e50;
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #3498db, #2c81c9);
+            color: #fff;
+            padding: 24px 32px;
+        }
+        .header h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: .9;
+        }
+        .table-box {
+            padding: 28px 32px 36px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        caption {
+            caption-side: top;
+            text-align: left;
+            font-size: 15px;
+            color: #7f8c8d;
+            padding-bottom: 12px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 15px;
+        }
+        thead th {
+            background: #f8f9f9;
+            color: #34495e;
+            font-weight: 600;
+        }
+        tbody tr:hover {
+            background: #fafcff;
+        }
+        td.name {
+            text-align: left;
+            font-weight: 600;
+            color: #2980b9;
+        }
+        td.score {
+            font-variant-numeric: tabular-nums;
+        }
+        .good {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .mid {
+            color: #f39c12;
+            font-weight: 600;
+        }
+        .low {
+            color: #c0392b;
+            font-weight: 600;
+        }
+        .total-row td {
+            border-bottom: none;
+            border-top: 2px solid #3498db;
+            background: #fbfdff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="header">
+        <h1>{{ user.name }} 的成绩报告</h1>
+        <p>学号编号：{{ user_id|default('') }}</p>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <caption>各科成绩一览</caption>
+            <thead>
+            <tr>
+                <th>科目</th>
+                <th>成绩</th>
+                <th>等级</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="name">数学</td>
+                <td class="score">{{ user.math }}</td>
+                <td class="{{ 'good' if user.math >= 90 else ('mid' if user.math >= 80 else 'low') }}">
+                    {{ '优秀' if user.math >= 90 else ('良好' if user.math >= 80 else '待提升') }}
+                </td>
+            </tr>
+            <tr>
+                <td class="name">语文</td>
+                <td class="score">{{ user.chinese }}</td>
+                <td class="{{ 'good' if user.chinese >= 90 else ('mid' if user.chinese >= 80 else 'low') }}">
+                    {{ '优秀' if user.chinese >= 90 else ('良好' if user.chinese >= 80 else '待提升') }}
+                </td>
+            </tr>
+            <tr>
+                <td class="name">英语</td>
+                <td class="score">{{ user.english }}</td>
+                <td class="{{ 'good' if user.english >= 90 else ('mid' if user.english >= 80 else 'low') }}">
+                    {{ '优秀' if user.english >= 90 else ('良好' if user.english >= 80 else '待提升') }}
+                </td>
+            </tr>
+            <tr>
+                <td class="name">Python Web</td>
+                <td class="score">{{ user.python_web }}</td>
+                <td class="{{ 'good' if user.python_web >= 90 else ('mid' if user.python_web >= 80 else 'low') }}">
+                    {{ '优秀' if user.python_web >= 90 else ('良好' if user.python_web >= 80 else '待提升') }}
+                </td>
+            </tr>
+            <tr class="total-row">
+                <td class="name">平均分</td>
+                <td class="score">{{ ((user.math + user.chinese + user.english + user.python_web) / 4)|round(1) }}</td>
+                <td>—</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
